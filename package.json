@@ -1,0 +1,1 @@
+{"name":"drone-rescue-lab","version":"1.0.0","private":true,"scripts":{"start":"node tools/serve.cjs","test":"node tools/test.cjs","experiment":"node tools/experiment.cjs"}}
