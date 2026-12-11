@@ -1,8 +1,167 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AEGIS / Drone Rescue Lab</title><link rel="stylesheet" href="src/style.css"></head><body>
-<header><a class="brand" href="#"><span class="emblem">✣</span> AEGIS <small>DRONE RESCUE LAB</small></a><nav><button id="playTab" class="active">작전실</button><button id="labTab">비교 실험실</button><button id="helpBtn">조작 안내</button></nav><span class="tag">FLIGHT SYSTEM / 01</span></header>
-<main id="gamePage"><section class="missionbar"><div><span class="eyebrow">OPERATION AFTERLIGHT</span><h1>신호가 끊긴 시설, 마지막 구조 임무.</h1></div><div class="missionStats"><span>구조 드론 <b>AX–07</b></span><span>작전 시간 <b id="timer">00:00</b></span><span>기체 상태 <b id="health">100%</b></span></div></section>
-<div class="arena"><canvas id="game" width="1200" height="700" aria-label="드론 구조 게임 화면"></canvas><div class="arenaTop"><span id="modeLabel">MANUAL CONTROL</span><span id="windLabel">WIND 0.0</span></div><div id="intro" class="veil"><div class="introcard"><span class="eyebrow">RESCUE PROTOCOL</span><h2>돌풍을 넘어.<br><em>모두를 데리고 돌아오세요.</em></h2><p>전력 노드 두 곳을 복구하고, 연구원을 구조해 착륙장으로 복귀하세요.<br>노드 안에서 속도를 줄이면 작업이 자동으로 진행됩니다.</p><button id="startBtn" class="primary">임무 시작 <span>ENTER</span></button><button id="demoBtn">자동 시연 보기</button><div class="keys">W A S D / 이동 &nbsp; · &nbsp; SHIFT / 감속 &nbsp; · &nbsp; F / 보조 전환</div></div></div><div id="end" class="veil hidden"><div class="introcard"><span class="eyebrow">MISSION REPORT</span><h2 id="endTitle"></h2><p id="endText"></p><button id="restartBtn" class="primary">다시 출격</button><button id="endLab">비교 실험실 열기</button></div></div><div id="pause" class="pause hidden">일시 정지 · ESC로 계속</div></div>
-<section class="bottom"><div class="objectives"><span class="eyebrow">MISSION SEQUENCE</span><div id="objectives"></div></div><div class="assistcard"><div><span class="eyebrow">COLLISION AVOIDANCE</span><b id="assistState">조종 보조 ON</b><small id="riskLabel">진행 방향 감시 중</small></div><button id="assistBtn" class="switch on" aria-label="조종 보조 전환">ON</button></div></section><footer><span>WASD 이동 · SHIFT 감속 · F 보조 · ESC 일시정지 · R 재시작</span><span>동일한 물리 엔진 / 120 Hz</span></footer></main>
-<main id="labPage" class="hidden"><section class="missionbar"><div><span class="eyebrow">CONTROLLED EXPERIMENT</span><h1>같은 상황. 하나의 차이.</h1><p>동일한 목표 추종기와 외란에서 충돌 방지 보조만 변경합니다.</p></div><button id="batchBtn" class="primary">240회 자동 실험 실행</button></section><div class="labControls"><label>시나리오 <input id="seed" type="number" value="1011" min="1" max="999999"></label><label>돌풍 배율 <select id="level"><option value=".5">0.5 · 약함</option><option value="1">1.0 · 보통</option><option value="2" selected>2.0 · 강함</option><option value="4">4.0 · 극한</option></select></label><button id="replayBtn">동시 비교 재생</button><button id="csvBtn">최근 실험 CSV 저장</button><span id="batchStatus">저장된 실험 결과 표시 중</span></div><div class="pair"><div><h3><i class="orange"></i> 보조 OFF <small>기본 목표 추종</small></h3><canvas id="offCanvas" width="1200" height="700"></canvas><p id="offInfo"></p></div><div><h3><i></i> 보조 ON <small>목표 추종 + 충돌 예측 보정</small></h3><canvas id="onCanvas" width="1200" height="700"></canvas><p id="onInfo"></p></div></div><div id="results" class="results"></div><p class="note">자동 실험은 사람의 조종 능력을 평가하지 않습니다. 미션 성공은 모든 목표 도달, 충돌 없는 성공과는 구분됩니다. 단위는 게임 좌표 px, 시간 s입니다. 외란 사건은 실행 전에 생성되며 두 조건에 동일하게 적용됩니다.</p></main>
-<dialog id="help"><h2>AX–07 비행 안내</h2><p>WASD 또는 방향키로 가속합니다. 관성이 있으므로 반대 방향이나 SHIFT로 감속하세요.</p><p>노드의 원 안에서 속도 65 px/s 미만으로 0.55초 머무르면 미션이 진행됩니다. 두 전력 노드 → 연구원 → 시작 착륙장 순서입니다.</p><p>F는 충돌 방지 보조입니다. 1.15초 이내 충돌 가능성을 예측해 추력을 보정합니다. 모든 충돌을 막는 무적 기능은 아닙니다.</p><p>체력이 0이 되거나 90초가 지나면 임무가 종료됩니다. 바람과 이동 장애물은 시간에 따라 변합니다.</p><button id="closeHelp" class="primary">확인</button></dialog>
-<script src="src/physics.js"></script><script src="results/summary.js"></script><script src="src/game.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AEGIS / Drone Rescue Lab</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#"
+        ><span class="emblem">✣</span> AEGIS <small>DRONE RESCUE LAB</small></a
+      >
+      <nav>
+        <button id="playTab" class="active">작전실</button
+        ><button id="labTab">비교 실험실</button
+        ><button id="helpBtn">조작 안내</button>
+      </nav>
+      <span class="tag">FLIGHT SYSTEM / 01</span>
+    </header>
+    <main id="gamePage">
+      <section class="missionbar">
+        <div>
+          <span class="eyebrow">OPERATION AFTERLIGHT</span>
+          <h1>신호가 끊긴 시설, 마지막 구조 임무.</h1>
+        </div>
+        <div class="missionStats">
+          <span>구조 드론 <b>AX–07</b></span
+          ><span>작전 시간 <b id="timer">00:00</b></span
+          ><span>기체 상태 <b id="health">100%</b></span>
+        </div>
+      </section>
+      <div class="arena">
+        <canvas
+          id="game"
+          width="1200"
+          height="700"
+          aria-label="드론 구조 게임 화면"
+        ></canvas>
+        <div class="arenaTop">
+          <span id="modeLabel">MANUAL CONTROL</span
+          ><span id="windLabel">WIND 0.0</span>
+        </div>
+        <div id="intro" class="veil">
+          <div class="introcard">
+            <span class="eyebrow">RESCUE PROTOCOL</span>
+            <h2>돌풍을 넘어.<br /><em>모두를 데리고 돌아오세요.</em></h2>
+            <p>
+              전력 노드 두 곳을 복구하고, 연구원을 구조해 착륙장으로
+              복귀하세요.<br />노드 안에서 속도를 줄이면 작업이 자동으로
+              진행됩니다.
+            </p>
+            <button id="startBtn" class="primary">
+              임무 시작 <span>ENTER</span></button
+            ><button id="demoBtn">자동 시연 보기</button>
+            <div class="keys">
+              W A S D / 이동 &nbsp; · &nbsp; SHIFT / 감속 &nbsp; · &nbsp; F /
+              보조 전환
+            </div>
+          </div>
+        </div>
+        <div id="end" class="veil hidden">
+          <div class="introcard">
+            <span class="eyebrow">MISSION REPORT</span>
+            <h2 id="endTitle"></h2>
+            <p id="endText"></p>
+            <button id="restartBtn" class="primary">다시 출격</button
+            ><button id="endLab">비교 실험실 열기</button>
+          </div>
+        </div>
+        <div id="pause" class="pause hidden">일시 정지 · ESC로 계속</div>
+      </div>
+      <section class="bottom">
+        <div class="objectives">
+          <span class="eyebrow">MISSION SEQUENCE</span>
+          <div id="objectives"></div>
+        </div>
+        <div class="assistcard">
+          <div>
+            <span class="eyebrow">COLLISION AVOIDANCE</span
+            ><b id="assistState">조종 보조 ON</b
+            ><small id="riskLabel">진행 방향 감시 중</small>
+          </div>
+          <button id="assistBtn" class="switch on" aria-label="조종 보조 전환">
+            ON
+          </button>
+        </div>
+      </section>
+      <footer>
+        <span>WASD 이동 · SHIFT 감속 · F 보조 · ESC 일시정지 · R 재시작</span
+        ><span>동일한 물리 엔진 / 120 Hz</span>
+      </footer>
+    </main>
+    <main id="labPage" class="hidden">
+      <section class="missionbar">
+        <div>
+          <span class="eyebrow">CONTROLLED EXPERIMENT</span>
+          <h1>같은 상황. 하나의 차이.</h1>
+          <p>동일한 목표 추종기와 외란에서 충돌 방지 보조만 변경합니다.</p>
+        </div>
+        <button id="batchBtn" class="primary">240회 자동 실험 실행</button>
+      </section>
+      <div class="labControls">
+        <label
+          >시나리오
+          <input
+            id="seed"
+            type="number"
+            value="1011"
+            min="1"
+            max="999999" /></label
+        ><label
+          >돌풍 배율
+          <select id="level">
+            <option value=".5">0.5 · 약함</option>
+            <option value="1">1.0 · 보통</option>
+            <option value="2" selected>2.0 · 강함</option>
+            <option value="4">4.0 · 극한</option>
+          </select></label
+        ><button id="replayBtn">동시 비교 재생</button
+        ><button id="csvBtn">최근 실험 CSV 저장</button
+        ><span id="batchStatus">저장된 실험 결과 표시 중</span>
+      </div>
+      <div class="pair">
+        <div>
+          <h3><i class="orange"></i> 보조 OFF <small>기본 목표 추종</small></h3>
+          <canvas id="offCanvas" width="1200" height="700"></canvas>
+          <p id="offInfo"></p>
+        </div>
+        <div>
+          <h3><i></i> 보조 ON <small>목표 추종 + 충돌 예측 보정</small></h3>
+          <canvas id="onCanvas" width="1200" height="700"></canvas>
+          <p id="onInfo"></p>
+        </div>
+      </div>
+      <div id="results" class="results"></div>
+      <p class="note">
+        자동 실험은 사람의 조종 능력을 평가하지 않습니다. 미션 성공은 모든 목표
+        도달, 충돌 없는 성공과는 구분됩니다. 단위는 게임 좌표 px, 시간 s입니다.
+        외란 사건은 실행 전에 생성되며 두 조건에 동일하게 적용됩니다.
+      </p>
+    </main>
+    <dialog id="help">
+      <h2>AX–07 비행 안내</h2>
+      <p>
+        WASD 또는 방향키로 가속합니다. 관성이 있으므로 반대 방향이나 SHIFT로
+        감속하세요.
+      </p>
+      <p>
+        노드의 원 안에서 속도 65 px/s 미만으로 0.55초 머무르면 미션이
+        진행됩니다. 두 전력 노드 → 연구원 → 시작 착륙장 순서입니다.
+      </p>
+      <p>
+        F는 충돌 방지 보조입니다. 1.15초 이내 충돌 가능성을 예측해 추력을
+        보정합니다. 모든 충돌을 막는 무적 기능은 아닙니다.
+      </p>
+      <p>
+        체력이 0이 되거나 90초가 지나면 임무가 종료됩니다. 바람과 이동 장애물은
+        시간에 따라 변합니다.
+      </p>
+      <button id="closeHelp" class="primary">확인</button>
+    </dialog>
+    <script src="src/physics.js"></script>
+    <script src="results/summary.js"></script>
+    <script src="src/game.js"></script>
+  </body>
+</html>
