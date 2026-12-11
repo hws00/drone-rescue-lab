@@ -1,0 +1,766 @@
+[
+  {
+    "level": 0.5,
+    "pairs": [
+      {
+        "seed": 1001,
+        "safeDelta": 0,
+        "timeDelta": 0.44166666666664334,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1002,
+        "safeDelta": 0,
+        "timeDelta": 0.1833333333333229,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1003,
+        "safeDelta": 0,
+        "timeDelta": 1.1249999999999378,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1004,
+        "safeDelta": 0,
+        "timeDelta": 0.1249999999999929,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1005,
+        "safeDelta": 0,
+        "timeDelta": 0.4499999999999744,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1006,
+        "safeDelta": 0,
+        "timeDelta": 0.2416666666666547,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1007,
+        "safeDelta": 0,
+        "timeDelta": 1.2083333333332664,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1008,
+        "safeDelta": 0,
+        "timeDelta": 0.17499999999999005,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1009,
+        "safeDelta": 0,
+        "timeDelta": 0.02499999999999858,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1010,
+        "safeDelta": 0,
+        "timeDelta": 0.7333333333332934,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1011,
+        "safeDelta": 0,
+        "timeDelta": 1.349999999999925,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1012,
+        "safeDelta": 0,
+        "timeDelta": 0.02499999999999858,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1013,
+        "safeDelta": 0,
+        "timeDelta": 1.3999999999999222,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1014,
+        "safeDelta": 0,
+        "timeDelta": 1.049999999999942,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1015,
+        "safeDelta": 0,
+        "timeDelta": 0.01666666666666572,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1016,
+        "safeDelta": 0,
+        "timeDelta": 1.0333333333332764,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1017,
+        "safeDelta": 0,
+        "timeDelta": 2.183333333333211,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1018,
+        "safeDelta": 0,
+        "timeDelta": 1.4333333333332536,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1019,
+        "safeDelta": 0,
+        "timeDelta": 0.2083333333333215,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1020,
+        "safeDelta": 0,
+        "timeDelta": 0.533333333333303,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1021,
+        "safeDelta": 0,
+        "timeDelta": 2.4499999999998625,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1022,
+        "safeDelta": 0,
+        "timeDelta": 0.2249999999999872,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1023,
+        "safeDelta": 0,
+        "timeDelta": 0.9666666666666135,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1024,
+        "safeDelta": 0,
+        "timeDelta": 0.1833333333333229,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1025,
+        "safeDelta": 0,
+        "timeDelta": 0.03333333333333144,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1026,
+        "safeDelta": 0,
+        "timeDelta": 0.10833333333332718,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1027,
+        "safeDelta": 0,
+        "timeDelta": 1.1249999999999378,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1028,
+        "safeDelta": 0,
+        "timeDelta": 0.5249999999999719,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1029,
+        "safeDelta": 0,
+        "timeDelta": 0.17499999999999005,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1030,
+        "safeDelta": 0,
+        "timeDelta": 0.25833333333331865,
+        "collisionDelta": 0
+      }
+    ],
+    "safeDifference": 0,
+    "bootstrap95": [
+      0,
+      0
+    ],
+    "note": "Paired percentile bootstrap over 30 fixed scenarios; exploratory uncertainty, not population guarantee."
+  },
+  {
+    "level": 1,
+    "pairs": [
+      {
+        "seed": 1001,
+        "safeDelta": 0,
+        "timeDelta": 0.3249999999999833,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1002,
+        "safeDelta": 0,
+        "timeDelta": 0.21666666666665435,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1003,
+        "safeDelta": 0,
+        "timeDelta": 0.8666666666666192,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1004,
+        "safeDelta": 0,
+        "timeDelta": 0.27499999999998437,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1005,
+        "safeDelta": 0,
+        "timeDelta": 0.7333333333332934,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1006,
+        "safeDelta": 0,
+        "timeDelta": 0.3499999999999801,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1007,
+        "safeDelta": 0,
+        "timeDelta": 1.0916666666666064,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1008,
+        "safeDelta": 0,
+        "timeDelta": 0.29999999999998295,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1009,
+        "safeDelta": 0,
+        "timeDelta": 0.1249999999999929,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1010,
+        "safeDelta": 0,
+        "timeDelta": 0.5749999999999673,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1011,
+        "safeDelta": 1,
+        "timeDelta": 1.3999999999999222,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1012,
+        "safeDelta": 0,
+        "timeDelta": 0.09999999999999432,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1013,
+        "safeDelta": 0,
+        "timeDelta": 1.4416666666665865,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1014,
+        "safeDelta": 0,
+        "timeDelta": 0.9249999999999492,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1015,
+        "safeDelta": 0,
+        "timeDelta": 0.06666666666666288,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1016,
+        "safeDelta": 0,
+        "timeDelta": 0.8583333333332863,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1017,
+        "safeDelta": 0,
+        "timeDelta": 2.133333333333214,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1018,
+        "safeDelta": 0,
+        "timeDelta": 1.108333333333272,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1019,
+        "safeDelta": 0,
+        "timeDelta": 0.2083333333333215,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1020,
+        "safeDelta": 0,
+        "timeDelta": 0.4499999999999744,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1021,
+        "safeDelta": 0,
+        "timeDelta": 2.5249999999998582,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1022,
+        "safeDelta": 0,
+        "timeDelta": 0.2499999999999858,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1023,
+        "safeDelta": 0,
+        "timeDelta": 1.1499999999999364,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1024,
+        "safeDelta": 0,
+        "timeDelta": 0.8833333333332849,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1025,
+        "safeDelta": 0,
+        "timeDelta": 0.1249999999999929,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1026,
+        "safeDelta": 0,
+        "timeDelta": 0.03333333333333144,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1027,
+        "safeDelta": 0,
+        "timeDelta": 2.8666666666665055,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1028,
+        "safeDelta": 0,
+        "timeDelta": 0.2999999999999847,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1029,
+        "safeDelta": 0,
+        "timeDelta": 0.2249999999999872,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1030,
+        "safeDelta": 0,
+        "timeDelta": 0.2666666666666515,
+        "collisionDelta": 0
+      }
+    ],
+    "safeDifference": 0.03333333333333333,
+    "bootstrap95": [
+      0,
+      0.1
+    ],
+    "note": "Paired percentile bootstrap over 30 fixed scenarios; exploratory uncertainty, not population guarantee."
+  },
+  {
+    "level": 2,
+    "pairs": [
+      {
+        "seed": 1001,
+        "safeDelta": 0,
+        "timeDelta": 0,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1002,
+        "safeDelta": 0,
+        "timeDelta": 0.27499999999998614,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1003,
+        "safeDelta": 0,
+        "timeDelta": 0.5083333333333044,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1004,
+        "safeDelta": 0,
+        "timeDelta": 0.5666666666666345,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1005,
+        "safeDelta": 1,
+        "timeDelta": 0.9416666666666131,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1006,
+        "safeDelta": 0,
+        "timeDelta": -0.1666666666666572,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1007,
+        "safeDelta": 1,
+        "timeDelta": 2.124999999999879,
+        "collisionDelta": -2
+      },
+      {
+        "seed": 1008,
+        "safeDelta": 0,
+        "timeDelta": 1.2249999999999304,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1009,
+        "safeDelta": 0,
+        "timeDelta": 2.5333333333331893,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1010,
+        "safeDelta": 0,
+        "timeDelta": 0.6416666666666302,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1011,
+        "safeDelta": 1,
+        "timeDelta": 1.2916666666665932,
+        "collisionDelta": -3
+      },
+      {
+        "seed": 1012,
+        "safeDelta": 0,
+        "timeDelta": 0.25833333333331865,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1013,
+        "safeDelta": 0,
+        "timeDelta": 3.5166666666664668,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1014,
+        "safeDelta": 1,
+        "timeDelta": 5.79999999999967,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1015,
+        "safeDelta": 0,
+        "timeDelta": 0.20833333333332327,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1016,
+        "safeDelta": 0,
+        "timeDelta": 0.891666666666616,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1017,
+        "safeDelta": 0,
+        "timeDelta": 0.9749999999999446,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1018,
+        "safeDelta": 0,
+        "timeDelta": 0.4999999999999716,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1019,
+        "safeDelta": 0,
+        "timeDelta": 0.2499999999999858,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1020,
+        "safeDelta": 0,
+        "timeDelta": 0.34166666666664725,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1021,
+        "safeDelta": 0,
+        "timeDelta": 3.1499999999998227,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1022,
+        "safeDelta": 0,
+        "timeDelta": 2.4749999999998593,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1023,
+        "safeDelta": 1,
+        "timeDelta": 1.4416666666665847,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1024,
+        "safeDelta": 0,
+        "timeDelta": 2.766666666666511,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1025,
+        "safeDelta": 0,
+        "timeDelta": 0.2916666666666501,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1026,
+        "safeDelta": 0,
+        "timeDelta": 0.3083333333333158,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1027,
+        "safeDelta": 1,
+        "timeDelta": 4.98333333333305,
+        "collisionDelta": -3
+      },
+      {
+        "seed": 1028,
+        "safeDelta": 0,
+        "timeDelta": 0.3333333333333144,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1029,
+        "safeDelta": 0,
+        "timeDelta": 0.15833333333332433,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1030,
+        "safeDelta": 0,
+        "timeDelta": 0.33333333333331616,
+        "collisionDelta": 0
+      }
+    ],
+    "safeDifference": 0.2,
+    "bootstrap95": [
+      0.06666666666666667,
+      0.3333333333333333
+    ],
+    "note": "Paired percentile bootstrap over 30 fixed scenarios; exploratory uncertainty, not population guarantee."
+  },
+  {
+    "level": 4,
+    "pairs": [
+      {
+        "seed": 1001,
+        "safeDelta": 1,
+        "timeDelta": -0.2499999999999858,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1002,
+        "safeDelta": 1,
+        "timeDelta": 0.03333333333333144,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1003,
+        "safeDelta": 1,
+        "timeDelta": 0.38333333333331154,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1004,
+        "safeDelta": 0,
+        "timeDelta": 1.4333333333332519,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1005,
+        "safeDelta": 0,
+        "timeDelta": 4.908333333333054,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1006,
+        "safeDelta": 0,
+        "timeDelta": -0.21666666666665435,
+        "collisionDelta": -3
+      },
+      {
+        "seed": 1007,
+        "safeDelta": 1,
+        "timeDelta": 0.6833333333332945,
+        "collisionDelta": -3
+      },
+      {
+        "seed": 1008,
+        "safeDelta": 0,
+        "timeDelta": 1.4499999999999176,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1009,
+        "safeDelta": 1,
+        "timeDelta": 5.833333333333002,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1010,
+        "safeDelta": 1,
+        "timeDelta": 0,
+        "collisionDelta": -3
+      },
+      {
+        "seed": 1011,
+        "safeDelta": 0,
+        "timeDelta": 13.174999999999255,
+        "collisionDelta": 1
+      },
+      {
+        "seed": 1012,
+        "safeDelta": 0,
+        "timeDelta": -0.11666666666666003,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1013,
+        "safeDelta": 1,
+        "timeDelta": 0.11666666666666003,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1014,
+        "safeDelta": 1,
+        "timeDelta": 8.491666666666184,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1015,
+        "safeDelta": 0,
+        "timeDelta": -0.04999999999999716,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1016,
+        "safeDelta": 1,
+        "timeDelta": -3.7666666666664526,
+        "collisionDelta": -2
+      },
+      {
+        "seed": 1017,
+        "safeDelta": 0,
+        "timeDelta": 8.62499999999951,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1018,
+        "safeDelta": 1,
+        "timeDelta": 3.199999999999818,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1019,
+        "safeDelta": 1,
+        "timeDelta": 0.4333333333333087,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1020,
+        "safeDelta": 0,
+        "timeDelta": 0.17499999999999183,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1021,
+        "safeDelta": 1,
+        "timeDelta": 2.608333333333185,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1022,
+        "safeDelta": 0,
+        "timeDelta": 0,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1023,
+        "safeDelta": 1,
+        "timeDelta": 0.5749999999999673,
+        "collisionDelta": -3
+      },
+      {
+        "seed": 1024,
+        "safeDelta": 1,
+        "timeDelta": -3.3416666666664767,
+        "collisionDelta": -3
+      },
+      {
+        "seed": 1025,
+        "safeDelta": 1,
+        "timeDelta": 8.783333333332834,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1026,
+        "safeDelta": 0,
+        "timeDelta": 0,
+        "collisionDelta": 0
+      },
+      {
+        "seed": 1027,
+        "safeDelta": 1,
+        "timeDelta": 0.0416666666666643,
+        "collisionDelta": -6
+      },
+      {
+        "seed": 1028,
+        "safeDelta": 1,
+        "timeDelta": 1.0333333333332746,
+        "collisionDelta": -1
+      },
+      {
+        "seed": 1029,
+        "safeDelta": 1,
+        "timeDelta": 1.2166666666665975,
+        "collisionDelta": -3
+      },
+      {
+        "seed": 1030,
+        "safeDelta": 0,
+        "timeDelta": -1.5666666666665776,
+        "collisionDelta": 0
+      }
+    ],
+    "safeDifference": 0.6,
+    "bootstrap95": [
+      0.43333333333333335,
+      0.7666666666666667
+    ],
+    "note": "Paired percentile bootstrap over 30 fixed scenarios; exploratory uncertainty, not population guarantee."
+  }
+]

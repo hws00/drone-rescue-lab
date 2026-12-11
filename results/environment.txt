@@ -1,0 +1,6 @@
+OS: Windows-11-10.0.26300-SP0
+Python: 3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]
+ReportLab: 4.4.9
+Pillow: 13.0.0
+Node: v24.24.0
+Game dependencies: none
