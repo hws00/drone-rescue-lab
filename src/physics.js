@@ -11,7 +11,7 @@ return{seed,level,obstacles,events,targets:[{x:360,y:350,label:'전력 노드 A'
 function obstaclesAt(sc,t){return sc.obstacles.map(o=>({...o,y:o.y+Math.sin(t*o.freq+o.phase)*o.amp,vy:Math.cos(t*o.freq+o.phase)*o.amp*o.freq}));}
 function windAt(sc,t){let x=0,y=0;for(const e of sc.events)if(t>=e.start&&t<e.start+e.duration){const k=Math.sin(Math.PI*(t-e.start)/e.duration);x+=e.ax*k;y+=e.ay*k;}return{x,y};}
 function initial(){return{x:140,y:350,vx:0,vy:0,t:0,target:0,dwell:0,done:false,success:false,collisions:0,impactSum:0,maxImpact:0,path:0,intervention:0,minClearance:1e9,error:0,steps:0,contacts:[],health:100};}
-function pilot(s,sc){const g=sc.targets[s.target];return{x:clamp((g.x-s.x)*1.6-s.vx*1.8,-MAX_A,MAX_A),y:clamp((g.y-s.y)*1.6-s.vy*1.8,-MAX_A,MAX_A)};}
+function pilot(s,sc){if(s.done)return{x:0,y:0};const g=sc.targets[s.target];return{x:clamp((g.x-s.x)*1.6-s.vx*1.8,-MAX_A,MAX_A),y:clamp((g.y-s.y)*1.6-s.vy*1.8,-MAX_A,MAX_A)};}
 // Predict closest approach within a finite horizon; never uses future gust events.
 function assist(s,cmd,obs){let ax=cmd.x,ay=cmd.y,risk=0;const horizon=1.15;
 for(const o of obs){let px=s.x-o.x,py=s.y-o.y,vx=s.vx,vy=s.vy-o.vy;
