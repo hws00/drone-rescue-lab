@@ -1,0 +1,126 @@
+[
+  {
+    "level": 1,
+    "n": 100,
+    "collisionDifference": 0,
+    "collisionCI95": [
+      0,
+      0
+    ],
+    "penalizedTimeDifference": 0.24116666666665296,
+    "timeCI95": [
+      0.23433333333332002,
+      0.24783333333331925
+    ],
+    "onWorse": 0,
+    "onBetter": 0,
+    "tied": 100,
+    "worseSeeds": []
+  },
+  {
+    "level": 2,
+    "n": 100,
+    "collisionDifference": -0.53,
+    "collisionCI95": [
+      -0.75,
+      -0.3
+    ],
+    "penalizedTimeDifference": 0.5254166666666368,
+    "timeCI95": [
+      0.03458333333333137,
+      1.058166666666607
+    ],
+    "onWorse": 13,
+    "onBetter": 49,
+    "tied": 38,
+    "worseSeeds": [
+      3009,
+      3015,
+      3028,
+      3040,
+      3052,
+      3058,
+      3071,
+      3082,
+      3086,
+      3088,
+      3092,
+      3094,
+      3096
+    ]
+  },
+  {
+    "level": 3,
+    "n": 100,
+    "collisionDifference": -0.42,
+    "collisionCI95": [
+      -0.55,
+      -0.28
+    ],
+    "penalizedTimeDifference": 1.4801666666665825,
+    "timeCI95": [
+      1.238333333333263,
+      1.7385833333332352
+    ],
+    "onWorse": 9,
+    "onBetter": 49,
+    "tied": 42,
+    "worseSeeds": [
+      3013,
+      3033,
+      3036,
+      3045,
+      3051,
+      3052,
+      3054,
+      3091,
+      3100
+    ]
+  },
+  {
+    "level": 4,
+    "n": 100,
+    "collisionDifference": -1.09,
+    "collisionCI95": [
+      -1.29,
+      -0.89
+    ],
+    "penalizedTimeDifference": 1.2078333333332647,
+    "timeCI95": [
+      0.803583333333288,
+      1.615583333333241
+    ],
+    "onWorse": 5,
+    "onBetter": 74,
+    "tied": 21,
+    "worseSeeds": [
+      3041,
+      3078,
+      3080,
+      3082,
+      3092
+    ]
+  },
+  {
+    "level": 5,
+    "n": 100,
+    "collisionDifference": -2.17,
+    "collisionCI95": [
+      -2.49,
+      -1.85
+    ],
+    "penalizedTimeDifference": 1.4305833333331197,
+    "timeCI95": [
+      0.7281666666664401,
+      2.012333333333104
+    ],
+    "onWorse": 3,
+    "onBetter": 86,
+    "tied": 11,
+    "worseSeeds": [
+      3010,
+      3032,
+      3060
+    ]
+  }
+]

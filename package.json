@@ -1,10 +1,13 @@
 {
   "name": "drone-rescue-lab",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "start": "node tools/serve.cjs",
-    "test": "node tools/test.cjs",
-    "experiment": "node tools/experiment.cjs"
+    "test": "node tools/test.cjs && node tools/verify-maze.cjs && node tools/verify-extra.cjs",
+    "experiment": "node tools/maze-experiment.cjs",
+    "test:v2": "node tools/verify-maze.cjs && node tools/verify-extra.cjs",
+    "experiment:v2": "node tools/maze-experiment.cjs",
+    "validate:v2": "node tools/validate-v2.cjs"
   }
 }

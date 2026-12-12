@@ -444,3 +444,39 @@ dialog h2 {
     display: none;
   }
 }
+
+.missionControls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 0 0 15px;
+  font-size: 13px;
+}
+.missionControls select {
+  background: #183044;
+  color: #fff;
+  border: 1px solid #577288;
+  padding: 8px;
+}
+.legend.wall {
+  color: #b1c2d3;
+}
+.legend.mover {
+  color: #ffb249;
+}
+.legend.gust {
+  color: #4ddcff;
+}
+.legend.shot {
+  color: #ff729c;
+}
+#interactionHint {
+  color: #dcf9aa;
+}
+.arena canvas {
+  max-height: 70vh;
+}
+.introcard {
+  max-width: 600px;
+}

@@ -1,0 +1,29 @@
+{
+  "node": "v24.24.0",
+  "platform": "win32",
+  "validationSeeds": [
+    3001,
+    3100
+  ],
+  "developmentSeeds": [
+    2001,
+    2010
+  ],
+  "contactGrace": 0.25,
+  "bootstrapReplicates": 5000,
+  "bootstrapSeed": 7791,
+  "files": [
+    {
+      "file": "src/physics.js",
+      "sha256": "936ad395b67b0b9c011b76077883b6eebfc061d0e6b758a5963a210489397620"
+    },
+    {
+      "file": "src/maze.js",
+      "sha256": "2f55344f2d22777eddf69f6505b1af3b6380077791c23d5514d4b120549b40b0"
+    },
+    {
+      "file": "tools/validate-v2.cjs",
+      "sha256": "40829fec84758512fe78c2d9a2db7260461b54b30d43b6e066386575326d619a"
+    }
+  ]
+}

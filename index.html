@@ -30,6 +30,22 @@
           ><span>기체 상태 <b id="health">100%</b></span>
         </div>
       </section>
+      <div class="missionControls">
+        <label
+          >작전 레벨
+          <select id="missionLevel">
+            <option value="1">1 · 훈련 구역</option>
+            <option value="2">2 · 연속 코너</option>
+            <option value="3">3 · 교차 사격</option>
+            <option value="4">4 · 격리 시설</option>
+            <option value="5">5 · 최종 구조</option>
+          </select></label
+        ><span class="legend wall">▰ 벽</span
+        ><span class="legend mover">▧ 이동 장애물</span
+        ><span class="legend gust">➜ 바람 방향</span
+        ><span class="legend shot">● 투사체 / 점선은 발사 예고</span
+        ><span id="interactionHint">목표에서 E를 눌러 작업</span>
+      </div>
       <div class="arena">
         <canvas
           id="game"
@@ -47,15 +63,15 @@
             <h2>돌풍을 넘어.<br /><em>모두를 데리고 돌아오세요.</em></h2>
             <p>
               전력 노드 두 곳을 복구하고, 연구원을 구조해 착륙장으로
-              복귀하세요.<br />노드 안에서 속도를 줄이면 작업이 자동으로
-              진행됩니다.
+              복귀하세요.<br />벽을 따라 미로를 통과하세요. 목표에서 E를 눌러
+              작업합니다.
             </p>
             <button id="startBtn" class="primary">
               임무 시작 <span>ENTER</span></button
             ><button id="demoBtn">자동 시연 보기</button>
             <div class="keys">
               W A S D / 이동 &nbsp; · &nbsp; SHIFT / 감속 &nbsp; · &nbsp; F /
-              보조 전환
+              보조 전환 · E / 작업
             </div>
           </div>
         </div>
@@ -65,6 +81,7 @@
             <h2 id="endTitle"></h2>
             <p id="endText"></p>
             <button id="restartBtn" class="primary">다시 출격</button
+            ><button id="nextLevel">다음 레벨</button
             ><button id="endLab">비교 실험실 열기</button>
           </div>
         </div>
@@ -87,7 +104,9 @@
         </div>
       </section>
       <footer>
-        <span>WASD 이동 · SHIFT 감속 · F 보조 · ESC 일시정지 · R 재시작</span
+        <span
+          >WASD 이동 · E 작업 · SHIFT 감속 · F 보조 · ESC 일시정지 · R
+          재시작</span
         ><span>동일한 물리 엔진 / 120 Hz</span>
       </footer>
     </main>
@@ -98,7 +117,7 @@
           <h1>같은 상황. 하나의 차이.</h1>
           <p>동일한 목표 추종기와 외란에서 충돌 방지 보조만 변경합니다.</p>
         </div>
-        <button id="batchBtn" class="primary">240회 자동 실험 실행</button>
+        <button id="batchBtn" class="primary">개발 시드 100회 재실행</button>
       </section>
       <div class="labControls">
         <label
@@ -106,20 +125,23 @@
           <input
             id="seed"
             type="number"
-            value="1011"
+            value="2001"
             min="1"
             max="999999" /></label
         ><label
-          >돌풍 배율
+          >맵 레벨
           <select id="level">
-            <option value=".5">0.5 · 약함</option>
-            <option value="1">1.0 · 보통</option>
-            <option value="2" selected>2.0 · 강함</option>
-            <option value="4">4.0 · 극한</option>
+            <option value="1">레벨 1</option>
+            <option value="2">레벨 2</option>
+            <option value="3">레벨 3</option>
+            <option value="4">레벨 4</option>
+            <option value="5">레벨 5</option>
           </select></label
         ><button id="replayBtn">동시 비교 재생</button
         ><button id="csvBtn">최근 실험 CSV 저장</button
-        ><span id="batchStatus">저장된 실험 결과 표시 중</span>
+        ><button id="validationBtn">검증 결과 보기</button>
+        <a href="results/v2/validation-trials.csv" download>검증 CSV</a>
+        <span id="batchStatus">저장된 검증 시드 1,000회 결과</span>
       </div>
       <div class="pair">
         <div>
@@ -147,21 +169,25 @@
         감속하세요.
       </p>
       <p>
-        노드의 원 안에서 속도 65 px/s 미만으로 0.55초 머무르면 미션이
-        진행됩니다. 두 전력 노드 → 연구원 → 시작 착륙장 순서입니다.
+        목표 32 px 안에서 속도를 55 px/s 아래로 줄이고 E를 0.8초 누르면
+        작업합니다. 피격되면 작업이 취소됩니다. 두 전력 노드 → 연구원 → 시작
+        착륙장 순서입니다.
       </p>
       <p>
-        F는 충돌 방지 보조입니다. 1.15초 이내 충돌 가능성을 예측해 추력을
+        F는 충돌 방지 보조입니다. 0.85초 이내 충돌 가능성을 예측해 추력을
         보정합니다. 모든 충돌을 막는 무적 기능은 아닙니다.
       </p>
       <p>
-        체력이 0이 되거나 90초가 지나면 임무가 종료됩니다. 바람과 이동 장애물은
+        체력이 0이 되거나 210초가 지나면 임무가 종료됩니다. 바람과 이동 장애물은
         시간에 따라 변합니다.
       </p>
       <button id="closeHelp" class="primary">확인</button>
     </dialog>
     <script src="src/physics.js"></script>
-    <script src="results/summary.js"></script>
+    <script src="src/maze.js"></script>
+    <script src="src/maze-render.js"></script>
+    <script src="results/v2/summary.js"></script>
+    <script src="results/v2/validation-summary.js"></script>
     <script src="src/game.js"></script>
   </body>
 </html>
