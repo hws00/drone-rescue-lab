@@ -70,12 +70,22 @@ for name in ['slides/발표자료.pdf','video/script.txt','video/시연순서.tx
  p=ROOT/name;dest=old/name;dest.parent.mkdir(parents=True,exist_ok=True)
  if p.exists() and not dest.exists():shutil.copy2(p,dest)
 c=canvas.Canvas(str(ROOT/'slides/발표자료.pdf'),pagesize=(960,540));c.setTitle('AEGIS: 미로 드론 게임과 조종 보조의 검증')
-base(c,'AEGIS',1);text(c,48,377,'미로 속 드론 구조 게임',28,FG,True);text(c,48,328,'충돌 보조의 효과와 시간 비용',22,GREEN);text(c,48,243,'허원석 2023104138',18,MUT);text(c,48,201,'수치적분과 시드 기반 랜덤의 응용',17,MUT)
-c.drawImage(str(R/'gameplay.jpg'),615,45,295,455,preserveAspectRatio=True,anchor='c');c.showPage()
+base(c,'AEGIS',1)
+text(c,42,366,'미로 속 드론 구조 게임',25,FG,True)
+text(c,42,307,'충돌 보조를 켜면',20,GREEN)
+text(c,42,275,'얼마나 안전해질까?',20,GREEN)
+text(c,42,146,'허원석  2023104138',16,MUT)
+c.drawImage(str(R/'level5.png'),320,97,604,352)
+text(c,320,72,'레벨 5 자동 시연   /   시드 3010   /   보조 ON',12,MUT)
+c.showPage()
 base(c,'보조 기능은 충돌을 줄이는가?',2,'같은 자동 조종 규칙에서 안전성과 시간 비용을 함께 비교')
 blocks(c,[('문제','굴곡진 통로와 움직이는 위험을 통과해 구조 임무를 완수합니다.'),('비교 대상','OFF는 지형 경로를 따라 목표를 추종합니다. ON은 여기에 충돌 예측 보정을 추가합니다.'),('판단 범위','게임 시뮬레이션의 정량 비교입니다. 인간보다 잘 조종한다는 주장은 하지 않습니다.')]);c.showPage()
-base(c,'5개 맵에서 전력 복구부터 귀환까지',3,'이 슬라이드에서 실제 게임 화면으로 전환해 35초 이상 시연')
-blocks(c,[('임무','전력 A 복구 → 전력 B 복구 → 연구원 구조 → 착륙장 귀환'),('조작','WASD 이동, SHIFT 감속, F 보조 전환. 목표에서 E를 0.8초 눌러 작업합니다.'),('위험 표시','회색 벽, 주황 원형 장애물, 청록 바람 화살표, 붉은 투사체. 점선은 발사 예고입니다.')]);c.showPage()
+base(c,'전력 두 곳을 복구하고 연구원과 함께 귀환합니다',3)
+c.drawImage(str(R/'level5.png'),42,83,608,355)
+for y,title,desc in [(393,'이동과 감속','WASD로 이동하고 Shift로 감속'),(308,'목표에서 작업','속도를 줄이고 E를 0.8초 유지'),(223,'위험 확인','주황 원은 장애물, 점선은 발사 예고'),(138,'보조 전환','F로 충돌 보조 켜기와 끄기')]:
+ text(c,668,y,title,17,GREEN,True)
+ text(c,668,y-27,desc,14,FG)
+c.showPage()
 base(c,'수치적분과 랜덤을 실제 게임에 적용',4)
 blocks(c,[('3강 수치적분','가속도·바람·저항으로 속도를 갱신하고, 새 속도로 위치를 적분합니다. dt는 1/120초입니다.'),('5강 랜덤','고정 시드로 돌풍 시각·세기와 투사체 시각, 장애물 위상을 재현합니다.'),('Git 및 응용','강의 계산을 5개 미로, 구조 미션, 같은 엔진의 자동 실험으로 확장했습니다.')]);c.showPage()
 base(c,'현재 관측으로 0.85초 내 접근을 예측',5,'두 모드 모두 최대 추력 230 px/s², 미래 외란 사건을 미리 읽지 않음')
@@ -87,10 +97,35 @@ base(c,'레벨 5의 평균 충돌은 3.20회에서 1.03회로 감소',7,'충돌 
 picture(c,'mean_collisions.png');c.showPage()
 base(c,'무충돌 완료율은 개선됐지만 성공률은 같음',8,'검증 1,000회 모두 임무 완료. 성공률 향상 주장은 하지 않음')
 picture(c,'collision_free.png');c.showPage()
-base(c,'레벨 5의 완료 시간은 평균 1.43초 증가',9,'52.21초에서 53.64초. 실패는 210초로 계산하는 지표도 함께 저장')
-picture(c,'completion_time.png');c.showPage()
+base(c,'레벨 5의 완료 시간은 평균 1.43초 증가',9,'52.21초에서 53.64초. 각 레벨에서 같은 시드 100쌍을 비교')
+def time_difference():
+ im=Image.new('RGB',(1500,600),BG)
+ d=ImageDraw.Draw(im)
+ d.text((30,8),'평균 완료 시간 차이 (ON - OFF, 초)',font=font(32,True),fill=FG)
+ d.text((990,14),'선은 부트스트랩 95% 신뢰구간',font=font(24),fill=MUT)
+ for j in range(5):
+  x=182+j*130
+  d.line((x,80,x,520),fill='#304755',width=2)
+  d.text((x,551),f'{j/2:g}',anchor='mm',font=font(24),fill=MUT)
+ for i,row in enumerate(pairs):
+  y=125+i*88
+  v=row['penalizedTimeDifference']
+  lo,hi=row['timeCI95']
+  d.text((32,y),f'레벨 {i+1}',anchor='lm',font=font(27,True),fill=FG)
+  d.rectangle((182,y-18,182+260*v,y+18),fill='#287c70')
+  left,right=182+260*lo,182+260*hi
+  d.line((left,y,right,y),fill=FG,width=4)
+  for x in (left,right):d.line((x,y-10,x,y+10),fill=FG,width=3)
+  x=182+260*v
+  d.ellipse((x-8,y-8,x+8,y+8),fill=GREEN)
+  d.text((790,y),f'+{v:.2f}초',anchor='lm',font=font(32,True),fill=GREEN)
+  d.text((1000,y),f'95% 구간   {lo:.2f} ~ {hi:.2f}초',anchor='lm',font=font(26),fill=FG)
+ im.save(R/'time_difference.png')
+time_difference()
+c.drawImage(str(R/'time_difference.png'),42,49,876,350)
+c.showPage()
 base(c,'유리한 평균 안에도 불리한 실행이 존재',10,'레벨 5의 100쌍 중 ON이 더 충돌한 경우는 3쌍')
-blocks(c,[('반례','레벨 5, 시드 3010: OFF 1회, ON 2회 충돌. 회피가 도착 시각과 다음 위험의 만남을 바꿉니다.'),('디버깅에서 바뀐 결론','벽 칸별 중복 집계를 수정한 뒤 개발 시드 OFF도 모두 성공했습니다. 이전 성공률 향상 주장을 철회했습니다.'),('분석 한계','레벨별 지형과 위험이 함께 바뀌므로 난이도의 단조 증가나 각 위험 효과의 단순 합을 주장하지 않습니다.')]);c.showPage()
+blocks(c,[('반례','레벨 5, 시드 3010: OFF 1회, ON 2회 충돌. 회피 경로가 달라지면 다음 위험과 만나는 시각도 바뀔 수 있습니다.'),('디버깅에서 바뀐 결론','벽 칸별 중복 집계를 수정한 뒤 개발 시드 OFF도 모두 성공했습니다. 이전 성공률 향상 주장을 철회했습니다.'),('분석 한계','레벨별 지형과 위험이 함께 바뀌므로 난이도의 단조 증가나 각 위험 효과의 단순 합을 주장하지 않습니다.')]);c.showPage()
 base(c,'V2 엔진 자체의 적분 오차가 1차 수렴',11,'dt 절반에서 오차 약 절반. dt 1/30–1/240의 레벨 5 비교에서도 충돌 감소 방향 유지')
 picture(c,'integration_convergence.png');c.showPage()
 base(c,'충돌 감소의 효과와 시간 비용을 확인',12)
@@ -126,7 +161,7 @@ F를 누르면 보조를 끄고 켤 수 있습니다. 보조가 있어도 충돌
 시간 비용도 있었습니다. 레벨 5의 평균 시간은 52.21초에서 53.64초로 약 1.43초 늘었습니다. 충돌이 없는 레벨 1에서도 벽 접근 시 감속 때문에 시간이 조금 늘었습니다. 보조의 가치는 속도와 충돌을 함께 보고 판단해야 합니다.
 
 [슬라이드 10 / 03:39–04:08]
-보조가 항상 유리하지는 않았습니다. 레벨 5의 시드 3010에서는 OFF가 한 번, ON이 두 번 충돌했습니다. 회피하면서 다음 위험과 만나는 시각도 달라지기 때문입니다. 검토 중에는 벽 칸마다 충돌을 중복 집계하는 버그도 발견했습니다. 수정 후 OFF도 모두 성공해서, 이전 성공률 향상 해석을 철회했습니다.
+보조가 항상 유리하지는 않았습니다. 레벨 5의 시드 3010에서는 OFF가 한 번, ON이 두 번 충돌했습니다. 회피 경로가 달라지면 다음 위험과 만나는 시각도 바뀔 수 있습니다. 검토 중에는 벽 칸마다 충돌을 중복 집계하는 버그도 발견했습니다. 수정 후 OFF도 모두 성공해서, 이전 성공률 향상 해석을 철회했습니다.
 
 [슬라이드 11 / 04:08–04:31]
 수치적분은 V2 엔진 자체를 해석해와 비교했습니다. 시간 간격을 절반으로 줄이면 위치 오차도 약 절반으로 줄어 1차 수렴을 확인했습니다. 레벨 5의 30개 시드에서 시간 간격을 바꿔도 평균 충돌 감소의 방향은 유지됐습니다. 다만 개별 충돌 수는 조금 달라졌습니다.
