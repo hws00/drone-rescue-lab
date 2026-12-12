@@ -85,7 +85,7 @@ window.renderMaze = function (c, s, sc, on, trail = []) {
     c.textAlign = "center";
     c.font = 'bold 15px "Malgun Gothic"';
     c.fillText(
-      done ? "✓" : i === 2 ? "SOS" : i === 3 ? "H" : String(i + 1),
+      done ? "OK" : i === 2 ? "SOS" : i === 3 ? "H" : String(i + 1),
       g.x,
       g.y + 5,
     );
@@ -106,7 +106,7 @@ window.renderMaze = function (c, s, sc, on, trail = []) {
     }
     c.textAlign = "left";
   });
-  // Orange moving machinery (square, striped), distinct from red projectiles.
+  // Orange moving machinery (circular, striped), distinct from red projectiles.
   for (const o of P.obstaclesAt(sc, t)) {
     c.save();
     c.translate(o.x, o.y);

@@ -480,3 +480,30 @@ dialog h2 {
 .introcard {
   max-width: 600px;
 }
+
+/* Keep controls and mission status visible in a 720p recording. */
+.arenaTop { position: static; padding: 4px 12px; background: #101c27; }
+.arena { display: flex; flex-direction: column; }
+.arenaTop { order: -1; }
+@media (min-width: 901px) {
+  header { height: 52px; }
+  nav button { padding: 7px 14px; }
+  #gamePage { padding: 8px 2vw; }
+  .missionbar { margin-bottom: 5px; }
+  .missionbar .eyebrow, #gamePage footer { display: none; }
+  .missionbar h1 { font-size: 19px; margin: 0; }
+  .missionStats b { display: inline; margin-left: 6px; font-size: 17px; }
+  .missionControls { margin-bottom: 6px; gap: 10px; font-size: 12px; }
+  .missionControls select { padding: 4px; }
+  .arena canvas { max-height: max(320px, calc(100dvh - 245px)); }
+  .bottom { margin-top: 6px; }
+  .objectives, .assistcard { padding: 5px 14px; }
+  #objectives { margin-top: 3px; }
+  .assistcard .eyebrow { display: none; }
+  .switch { padding: 6px 14px; }
+}
+@media (min-width: 901px) and (max-height: 690px) {
+  .introcard h2 { font-size: 24px; margin: 5px 0; }
+  .introcard p { margin: 5px 0; }
+  .keys { display: none; }
+}
