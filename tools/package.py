@@ -9,6 +9,7 @@ with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=9) as z:
   rel=p.relative_to(root)
   if not p.is_file() or any(part in {'.git','tmp','node_modules','__pycache__'} for part in rel.parts):continue
   if p.suffix=='.zip' or p.name.startswith('~$'):continue
+  if rel.parts[0]=='video' and p.name not in {'script.txt','발표영상.mp4'}:continue
   if rel.parts[0]=='results' and (len(rel.parts)<2 or rel.parts[1]!='v2'):continue
   if rel.parts[0]=='data' and p.name!='v2-scenarios.json':continue
   if rel.parts[0]=='tools' and p.name in {'experiment.cjs','analyze.cjs','build_documents.py'}:continue

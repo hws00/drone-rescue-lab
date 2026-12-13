@@ -18,7 +18,7 @@ node tools/serve.cjs
 
 브라우저에서 http://127.0.0.1:8765/ 를 엽니다. 서버가 이미 있으면 같은 포트를 중복 사용하지 않습니다. index.html을 직접 열어도 게임은 작동하지만 CSV 다운로드는 서버 실행을 권장합니다.
 
-WASD/방향키 가속, SHIFT 감속, F 보조 전환, ESC 일시정지, R 재시작입니다. 목표 32px 이내에서 속도 55px/s 미만으로 E를 0.8초 누르면 작업합니다. 피격 시 작업이 취소됩니다. 전력 A → 전력 B → 연구원 → 귀환 순서이며 제한 210초입니다. 물리 키 위치(KeyboardEvent.code)를 사용합니다. 실제 한글 IME 환경의 입력은 녹화 전 확인해야 합니다.
+WASD/방향키 가속, SHIFT 감속, F 보조 전환, ESC 일시정지, R 재시작입니다. 목표 32px 이내에서 속도 55px/s 미만으로 E를 0.8초 누르면 작업합니다. 피격 시 작업이 취소됩니다. 전력 A → 전력 B → 연구원 → 귀환 순서이며 제한 210초입니다. 물리 키 위치(KeyboardEvent.code)를 사용합니다.
 
 회색 벽, 주황 원형 장애물, 청록 바람 화살표, 붉은 투사체를 구분했습니다. 붉은 점선은 약 0.95초 전 발사 예고입니다. 작은 흰 원은 드론의 충돌 반지름 12px입니다.
 
@@ -75,7 +75,7 @@ V2 적분 검증에서 dt 1/30, 1/60, 1/120, 1/240의 2초 위치 오차는 2.83
 - src/maze.js: 현재 V2 엔진. physics.js는 공통 함수와 V1 재현 코드 보존.
 - src/game.js, maze-render.js, style.css: 조작·비교 UI·그래픽.
 - results/v2/: 현재 원자료, 검증 요약, 그래프 5개, 게임 화면, 반례·검증 기록.
-- slides/발표자료.pdf: V2 발표 12장. video/script.txt: 녹화 전 대본. 최종 발화에 맞춰 수정 필요.
+- slides/발표자료.pdf: V2 발표 12장. video/script.txt: 실제 발표 음성을 기준으로 정리한 대본. 제출 ZIP의 video/발표영상.mp4는 5분 11초이며 레벨 5 시연을 포함합니다.
 - tools/build_v2_documents.py: V2 그림·슬라이드·대본 생성. Python 3, ReportLab 4.4.9, Pillow 13, Windows 맑은 고딕 사용.
 - tools/experiment.cjs, analyze.cjs, build_documents.py와 최상위 results/의 과거 결과는 GitHub 저장소에만 있는 V1 재현용 자료입니다. 현재 V2 결과와 혼합하지 않습니다. 제출 패키징은 현재 자료만 선택합니다.
 
@@ -85,4 +85,4 @@ ChatGPT/Codex를 기획·구현·문서 초안·디버깅에 사용했습니다.
 
 참고: 교수 제공 Term Project 안내 통합본·계획서 양식, 소프트웨어랩 3강 Integration/Differentiation·5강 Random processing·Git 강의자료. 최근접 접근은 상대 위치 p와 속도 v의 거리제곱을 미분해 구하며 분모에 1을 더해 작은 속도에서 계산을 안정화했습니다. 외부 게임 이미지·음원·데이터 없이 Canvas 도형, 합성 효과음, 시드 생성 데이터를 사용했습니다.
 
-GitHub: https://github.com/hws00/drone-rescue-lab (비공개). 게임은 ZIP에 포함된 index.html로 실행할 수 있습니다. 발표 대본은 video/script.txt에 있습니다.
+GitHub: https://github.com/hws00/drone-rescue-lab (전체 공개). 게임은 ZIP에 포함된 index.html로 실행할 수 있습니다. 실제 발표 대본은 video/script.txt에 있습니다. GitHub의 video/script-rehearsal.txt는 레벨 3을 시연하는 4분 38초 연습용 대본입니다.
