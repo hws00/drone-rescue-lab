@@ -1,16 +1,18 @@
 const http = require("http"),
   fs = require("fs"),
   path = require("path");
-const root = path.resolve(__dirname, "..");
+const parent = path.resolve(__dirname, "..");
+const packaged = path.basename(parent) === "src";
+const root = packaged ? path.dirname(parent) : parent;
+const entry = packaged ? "/src/index.html" : "/index.html";
 http
   .createServer((req, res) => {
-    let p = path.resolve(
-      root,
-      "." +
-        decodeURIComponent(
-          req.url.split("?")[0] === "/" ? "/index.html" : req.url.split("?")[0],
-        ),
-    );
+    const pathname = req.url.split("?")[0];
+    if (pathname === "/") {
+      res.writeHead(302, { Location: entry });
+      return res.end();
+    }
+    const p = path.resolve(root, "." + decodeURIComponent(pathname));
     if (!p.startsWith(root + path.sep)) {
       res.writeHead(403);
       return res.end();
